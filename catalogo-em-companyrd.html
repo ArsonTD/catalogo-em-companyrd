@@ -155,14 +155,11 @@ dialog::backdrop { background: rgba(17,17,17,0.6); }
 .promo-pista { display: flex; transition: transform 0.45s ease; }
 .promo-slide { flex: 0 0 100%; min-width: 0; display: flex; flex-wrap: wrap; }
 .promo-slide .foto { flex: 1 1 320px; aspect-ratio: auto; min-height: 300px; }
-.promo-slide .datos { flex: 1 1 300px; min-width: 0; padding: 24px 56px 24px 24px; display: flex; flex-direction: column; }
+.promo-slide .datos { flex: 1 1 300px; min-width: 0; padding: 24px; display: flex; flex-direction: column; }
 .promo-slide h2 { margin: 0; font-size: 30px; line-height: 34px; letter-spacing: -0.01em; }
 .promo-slide .resumen { margin: 6px 0 0; font-size: 14px; line-height: 21px; color: #5F5F63; }
 .promo-slide ul { margin: 12px 0 0; padding: 0 0 0 18px; font-size: 13.5px; line-height: 21px; }
 .promo-slide .precio { margin: 14px 0; font-size: 28px; line-height: 32px; }
-.promo-flecha { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border: 1px solid #8A8983; border-radius: 999px; color: #161616; box-shadow: 0 2px 8px rgba(17,17,17,0.18); }
-.promo-flecha.ant { left: 10px; }
-.promo-flecha.sig { right: 10px; }
 .promo-pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; border-top: 1px solid #E3E2DE; }
 .promo-pie .btn-linea { margin: 0; width: auto; padding: 0 16px; }
 .promo-puntos { display: flex; align-items: center; }
@@ -175,8 +172,7 @@ dialog::backdrop { background: rgba(17,17,17,0.6); }
   .promo-slide .datos { padding: 16px 20px; }
   .promo-slide h2 { font-size: 24px; line-height: 28px; }
   .promo-slide ul { display: none; }
-  .promo-flecha { top: 26%; }
-}
+  }
 .btn-combos { display: inline-flex; align-items: center; min-height: 44px; padding: 0; background: transparent; border: 0; font-size: 13px; font-weight: 700; color: #161616; text-decoration: underline; }
 dialog .cerrar { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; padding: 0; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border: 1px solid #E3E2DE; border-radius: 999px; color: #161616; }
 
@@ -540,8 +536,7 @@ function pintarPromo() {
       '<p class="precio display">' + rd(p.precio) + '</p>' +
       '<div data-boton="' + p.id + '" style="margin-top:auto;display:flex;flex-direction:column">' + botonPromo(p) + '</div>' +
       '</div></article>').join('') + '</div>' +
-    '<button type="button" class="promo-flecha ant" data-promo-ir="-1" aria-label="Combo anterior"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>' +
-    '<button type="button" class="promo-flecha sig" data-promo-ir="1" aria-label="Combo siguiente"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button></div>' +
+    '</div>' +
     '<div class="promo-pie"><div class="promo-puntos">' + COMBOS.map((p, i) =>
       '<button type="button" data-promo-punto="' + i + '" aria-label="Ver ' + esc(p.nombre.split(' · ')[0]) + '"><span></span></button>').join('') + '</div>' +
     '<button type="button" class="btn-linea" data-linea="Combos">Ver todos los combos</button></div>';
@@ -558,32 +553,32 @@ function irPromo(i) {
 }
 
 function pararAuto() { clearInterval(promoAuto); promoAuto = null; }
-function abrirPromo(auto) {
+function iniciarAuto() {
+  pararAuto();
+  if ($('promo').open && !matchMedia('(prefers-reduced-motion: reduce)').matches) promoAuto = setInterval(() => irPromo(promoI + 1), 4500);
+}
+function abrirPromo() {
   promoI = 0; pintarPromo();
   if (!$('promo').open) $('promo').showModal();
-  pararAuto();
-  if (auto && !matchMedia('(prefers-reduced-motion: reduce)').matches) promoAuto = setInterval(() => irPromo(promoI + 1), 4500);
+  iniciarAuto();
 }
 $('promo').addEventListener('close', pararAuto);
-$('promo').addEventListener('pointerdown', pararAuto);
-$('promo').addEventListener('keydown', e => {
-  if (e.key === 'ArrowRight') { pararAuto(); irPromo(promoI + 1); }
-  else if (e.key === 'ArrowLeft') { pararAuto(); irPromo(promoI - 1); }
-});
+// El pase automático se pausa mientras el cursor está encima, para poder leer y agregar.
+$('promo').addEventListener('mouseenter', pararAuto);
+$('promo').addEventListener('mouseleave', iniciarAuto);
 let promoX = null;
 $('promo').addEventListener('touchstart', e => { promoX = e.touches[0].clientX; }, { passive: true });
 $('promo').addEventListener('touchend', e => {
   if (promoX == null) return;
   const dx = e.changedTouches[0].clientX - promoX; promoX = null;
-  if (Math.abs(dx) > 40) irPromo(promoI + (dx < 0 ? 1 : -1));
+  if (Math.abs(dx) > 40) { irPromo(promoI + (dx < 0 ? 1 : -1)); iniciarAuto(); }
 }, { passive: true });
 
 document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) { if (e.target.tagName === 'DIALOG') e.target.close(); return; }
   const d = t.dataset;
   if (d.linea) { estado.linea = d.linea; estado.pagina = 1; pintarLineas(); pintarRejilla(); if ($('promo').open) { $('promo').close(); $('catalogo').scrollIntoView({ behavior: 'smooth' }); } }
-  else if ('promoAbrir' in d) abrirPromo(false);
-  else if (d.promoIr) irPromo(promoI + +d.promoIr);
+  else if ('promoAbrir' in d) abrirPromo();
   else if (d.promoPunto) irPromo(+d.promoPunto);
   else if (d.color) { estado.colores.has(d.color) ? estado.colores.delete(d.color) : estado.colores.add(d.color); estado.pagina = 1; pintarFiltros(); pintarRejilla(); }
   else if (d.add) { pedido[d.add] ? delete pedido[d.add] : pedido[d.add] = 1; guardar(); pintarRejilla(); pintarPedido(); if ('det' in d) verDetalle(d.add); $('promo').querySelectorAll('[data-boton]').forEach(c => { c.innerHTML = botonPromo(PRODUCTOS.find(p => p.id === c.dataset.boton)); }); }
@@ -615,7 +610,7 @@ let promoVisto = false;
 try { promoVisto = sessionStorage.getItem('promo-combos') === '1'; } catch (e) {}
 if (!promoVisto) setTimeout(() => {
   if ($('detalle').open) return;
-  abrirPromo(true);
+  abrirPromo();
   try { sessionStorage.setItem('promo-combos', '1'); } catch (e) {}
 }, 1200);
 </script>
