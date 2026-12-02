@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Catálogo de sillas · E.M. Company</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #161616; background: #F4F3F0; -webkit-font-smoothing: antialiased; }
+a { color: #161616; text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { font-family: inherit; cursor: pointer; }
+button:hover { opacity: 0.86; }
+:focus-visible { outline: 2px solid #161616; outline-offset: 2px; box-shadow: 0 0 0 2px #FFFFFF; }
+.linea:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+.buscador:focus-within { outline: 2px solid #161616; outline-offset: 2px; }
+.buscador input:focus-visible { outline: none; box-shadow: none; }
+input::placeholder { color: #5F5F63; opacity: 1; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ico { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.display { font-family: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif; }
+
+.pagina { min-height: 100vh; display: flex; flex-direction: column; }
+.ancho { width: 100%; max-width: 1344px; margin: 0 auto; padding-left: clamp(16px, 2.5%, 32px); padding-right: clamp(16px, 2.5%, 32px); }
+
+.barra { border-bottom: 1px solid #E3E2DE; font-size: 13px; line-height: 20px; }
+.barra .ancho { min-height: 44px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; column-gap: 24px; }
+.barra .grupo { display: flex; align-items: center; flex-wrap: wrap; column-gap: 24px; }
+.barra a, .barra .item { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 500; }
+
+header.cab { background: #FFFFFF; border-bottom: 1px solid #E3E2DE; }
+header.cab .ancho { padding-top: 20px; padding-bottom: 20px; display: flex; align-items: center; flex-wrap: wrap; column-gap: 32px; row-gap: 16px; }
+.marca { display: flex; align-items: center; gap: 12px; min-height: 48px; }
+.marca:hover { text-decoration: none; }
+.marca .logo { width: 52px; height: 52px; flex-shrink: 0; border-radius: 10px; background: #111111; object-fit: cover; display: block; }
+.marca .nombre { font-size: 24px; line-height: 26px; font-weight: 700; letter-spacing: -0.01em; }
+.marca .lema { display: block; font-family: Inter, system-ui, sans-serif; font-size: 10px; line-height: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #5F5F63; }
+.buscador { flex: 1 1 320px; min-width: 0; height: 48px; display: flex; overflow: hidden; background: #FFFFFF; border: 1.5px solid #161616; border-radius: 10px; }
+.buscador label { flex: 1; min-width: 0; display: flex; }
+.buscador input { flex: 1; min-width: 0; width: 100%; padding: 0 16px; background: transparent; border: 0; font-family: inherit; font-size: 15px; color: #161616; }
+.buscador button { flex-shrink: 0; width: 56px; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; background: #111111; color: #FFFFFF; }
+.btn-pedido { margin-left: auto; height: 48px; display: inline-flex; align-items: center; gap: 10px; padding: 0 16px; background: #FFFFFF; border: 1.5px solid #161616; border-radius: 10px; font-size: 15px; font-weight: 600; }
+.btn-pedido:hover { text-decoration: none; opacity: 0.86; }
+.contador { min-width: 24px; height: 24px; padding: 0 7px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; background: #111111; color: #FFFFFF; font-size: 13px; font-weight: 700; }
+
+nav.lineas { background: #111111; color: #FFFFFF; }
+nav.lineas .ancho { display: flex; align-items: stretch; gap: 4px; overflow-x: auto; }
+.linea { flex-shrink: 0; height: 52px; display: inline-flex; align-items: center; padding: 0 16px; background: transparent; border: 0; font-size: 15px; font-weight: 500; color: inherit; }
+.linea:first-child { margin-left: -16px; }
+.linea[aria-current="true"] { font-weight: 700; box-shadow: inset 0 -3px 0 #FFFFFF; }
+
+main { flex: 1; }
+main > .ancho { padding-top: 12px; padding-bottom: 56px; }
+.ruta { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 20px; color: #5F5F63; }
+.ruta a { display: inline-flex; align-items: center; min-height: 44px; color: #5F5F63; }
+.ruta b { font-weight: 500; color: #161616; }
+.titulo { margin-top: 4px; display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; column-gap: 24px; row-gap: 12px; }
+.titulo h1 { margin: 0; font-size: 36px; line-height: 44px; font-weight: 700; letter-spacing: -0.02em; }
+.titulo p { margin: 4px 0 0; font-size: 14px; line-height: 20px; color: #5F5F63; }
+.orden { display: flex; align-items: center; gap: 10px; font-size: 14px; line-height: 20px; font-weight: 500; }
+.orden select { height: 44px; padding: 0 12px; background: #FFFFFF; border: 1px solid #8A8983; border-radius: 8px; font-family: inherit; font-size: 14px; font-weight: 500; color: #161616; }
+
+.cuerpo { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px; }
+.lateral { flex: 1 1 248px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.caja { padding: 20px; background: #FFFFFF; border: 1px solid #E3E2DE; border-radius: 10px; }
+.filtros { display: flex; flex-direction: column; gap: 20px; }
+.filtros h2 { margin: 0 0 10px; font-size: 13px; line-height: 18px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.sep { height: 1px; background: #E3E2DE; }
+.colores { display: flex; flex-wrap: wrap; gap: 8px; }
+.color { width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border: 1px solid #E3E2DE; border-radius: 8px; }
+.color span { width: 24px; height: 24px; border-radius: 999px; }
+.color[aria-pressed="true"] { border: 2px solid #161616; }
+.check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; line-height: 20px; }
+.check input { width: 18px; height: 18px; margin: 0; accent-color: #161616; }
+.precios { display: flex; gap: 8px; }
+.precios label { flex: 1; min-width: 0; display: block; }
+.precios input { width: 100%; height: 44px; padding: 0 12px; background: #FFFFFF; border: 1px solid #8A8983; border-radius: 8px; font-family: inherit; font-size: 14px; color: #161616; }
+.btn-linea { margin-top: 10px; width: 100%; height: 44px; background: #FFFFFF; border: 1.5px solid #161616; border-radius: 8px; font-size: 14px; font-weight: 600; color: #161616; }
+
+#pedido h2 { margin: 0; font-size: 20px; line-height: 24px; font-weight: 700; }
+#pedido .sub { margin: 4px 0 0; font-size: 13px; line-height: 18px; color: #5F5F63; }
+#pedido ul { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; border-bottom: 1px solid #E3E2DE; }
+#pedido li { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 6px 0; border-top: 1px solid #E3E2DE; }
+#pedido .txt { flex: 1; min-width: 0; font-size: 13px; line-height: 18px; font-weight: 500; }
+#pedido .txt small { display: block; font-size: 12px; font-weight: 400; color: #5F5F63; }
+.cant { flex-shrink: 0; display: flex; align-items: center; border: 1px solid #8A8983; border-radius: 6px; overflow: hidden; }
+.cant button { width: 28px; height: 30px; padding: 0; background: #FFFFFF; border: 0; font-size: 16px; line-height: 1; color: #161616; }
+.cant span { min-width: 26px; height: 30px; display: flex; align-items: center; justify-content: center; background: #111111; color: #FFFFFF; font-size: 13px; font-weight: 700; }
+.quitar { flex-shrink: 0; width: 36px; height: 44px; margin-right: -10px; padding: 0; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; color: #5F5F63; }
+.total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 14px; font-size: 13px; color: #5F5F63; }
+.total b { font-family: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size: 20px; color: #161616; }
+.btn-wa { margin-top: 14px; width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 12px; border: 0; border-radius: 8px; background: #111111; color: #FFFFFF; font-size: 14px; line-height: 18px; font-weight: 600; }
+.btn-wa:disabled { background: #B9B8B3; cursor: not-allowed; opacity: 1; }
+.nota { margin: 10px 0 0; font-size: 12px; line-height: 17px; color: #5F5F63; }
+
+.productos { flex: 999 1 560px; min-width: 0; }
+.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(150px, 23%), 1fr)); gap: 20px; }
+.tarjeta { display: flex; flex-direction: column; overflow: hidden; background: #FFFFFF; border: 1px solid #E3E2DE; border-radius: 10px; }
+.foto { position: relative; flex-shrink: 0; aspect-ratio: 1 / 1; padding: 0; border: 0; display: flex; align-items: center; justify-content: center; background: #EFEEEA; width: 100%; }
+.foto:hover { opacity: 1; }
+.foto.blanco { background: #FFFFFF; border-bottom: 1px solid #E3E2DE; }
+.foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.det .foto img { position: static; }
+.foto.blanco img { padding: 8px; }
+.foto.cubre img { object-fit: cover; object-position: 50% 78%; }
+.foto .combo { display: flex; flex-direction: column; align-items: center; gap: 6px; color: #161616; }
+.foto .combo b { font-family: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size: 34px; line-height: 36px; letter-spacing: -0.02em; }
+.foto .combo span { font-size: 12px; line-height: 16px; color: #5F5F63; }
+.sello { z-index: 1; position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 999px; background: #111111; color: #FFFFFF; font-size: 12px; line-height: 16px; font-weight: 600; }
+.info { flex: 1; display: flex; flex-direction: column; padding: 14px; }
+.cat { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5F5F63; }
+.info h2 { margin: 6px 0 0; min-height: 40px; font-size: 15px; line-height: 20px; font-weight: 600; }
+.info .resumen { margin: 6px 0 0; font-size: 12.5px; line-height: 18px; color: #5F5F63; }
+.precio { margin: 10px 0 12px; font-size: 18px; line-height: 24px; font-weight: 700; }
+.precio s { margin-left: 6px; font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 500; color: #5F5F63; }
+.btn-add { margin-top: auto; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 6px 12px; border: 0; border-radius: 8px; background: #111111; color: #FFFFFF; font-size: 14px; line-height: 18px; font-weight: 600; }
+.btn-add.en { background: #FFFFFF; border: 1.5px solid #161616; color: #161616; }
+.vacio { grid-column: 1 / -1; padding: 48px 20px; text-align: center; background: #FFFFFF; border: 1px dashed #8A8983; border-radius: 10px; font-size: 15px; color: #5F5F63; }
+
+.paginas { margin-top: 32px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.paginas button { width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border: 1px solid #8A8983; border-radius: 8px; color: #161616; font-size: 14px; font-weight: 500; }
+.paginas button[aria-current="page"] { background: #111111; border-color: #111111; color: #FFFFFF; font-weight: 700; }
+.paginas button:disabled { color: #B9B8B3; border-color: #E3E2DE; cursor: default; opacity: 1; }
+
+.ventajas { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 12px; }
+.ventajas div { padding: 16px; background: #FFFFFF; border: 1px solid #E3E2DE; border-radius: 10px; }
+.ventajas b { display: block; font-size: 14px; line-height: 20px; }
+.ventajas span { display: block; margin-top: 2px; font-size: 13px; line-height: 19px; color: #5F5F63; }
+
+footer { background: #111111; color: #FFFFFF; }
+footer .ancho { padding-top: 40px; padding-bottom: 28px; }
+footer .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 32px; }
+footer h2 { margin: 0; font-size: 13px; line-height: 18px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+footer p { margin: 8px 0 0; font-size: 14px; line-height: 22px; }
+footer a { color: inherit; text-decoration: underline; }
+footer .fin { margin: 28px 0 0; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.24); font-size: 13px; line-height: 20px; }
+
+dialog { width: min(880px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: 0; border: 0; border-radius: 12px; background: #FFFFFF; color: #161616; overflow: auto; }
+dialog::backdrop { background: rgba(17,17,17,0.6); }
+.det { display: flex; flex-wrap: wrap; }
+.det .img { flex: 1 1 340px; min-width: 0; background: #EFEEEA; display: flex; align-items: center; justify-content: center; }
+.det .img.blanco { background: #FFFFFF; }
+.det .img img { width: 100%; max-height: 560px; object-fit: contain; display: block; }
+.det .datos { flex: 1 1 320px; min-width: 0; padding: 24px; display: flex; flex-direction: column; }
+.det h2 { margin: 6px 0 0; font-size: 26px; line-height: 30px; letter-spacing: -0.01em; }
+.det ul { margin: 14px 0 0; padding: 0 0 0 18px; font-size: 14px; line-height: 23px; }
+.det .precio { font-size: 26px; line-height: 30px; margin: 16px 0; }
+.det .cerrar { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; padding: 0; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border: 1px solid #E3E2DE; border-radius: 999px; color: #161616; }
+
+@media (max-width: 900px) {
+  .buscador { order: 3; flex-basis: 100%; }
+  .lateral { order: 2; }
+  .titulo h1 { font-size: 30px; line-height: 36px; }
+}
+</style>
+</head>
+<body>
+<div id="inicio" class="pagina">
+
+<div class="barra">
+<div class="ancho">
+<span style="padding: 12px 0">Lun a vie 9:00 a.m. – 6:30 p.m. · Sáb 9:00 a.m. – 4:30 p.m. · Envíos a toda RD</span>
+<div class="grupo">
+<a href="https://www.instagram.com/em.companyrd/" target="_blank" rel="noopener">Instagram: @em.companyrd</a>
+<a href="https://wa.me/18094721901" target="_blank" rel="noopener">
+<svg class="ico" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4 3.5V17H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"></path></svg>
+<span>WhatsApp: 809-472-1901</span>
+</a>
+</div>
+</div>
+</div>
+
+<header class="cab">
+<div class="ancho">
+<a class="marca" href="#inicio" aria-label="E.M. Company, inicio">
+<img class="logo" src="LOGO_SRC" alt="" width="52" height="52">
+<span class="display nombre">E.M. Company<span class="lema">Sillas &amp; muebles de oficina</span></span>
+</a>
+<div class="buscador">
+<label>
+<span class="sr">Buscar en el catálogo</span>
+<input id="q" type="search" placeholder="Buscar por modelo: K01, E05, ejecutiva, visita…">
+</label>
+<button type="button" aria-label="Buscar" id="btn-buscar">
+<svg class="ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"></circle><path d="M16 16l4.500 4.500"></path></svg>
+</button>
+</div>
+<a class="btn-pedido" href="#pedido">
+<svg class="ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8z"></path><path d="M9 8V7a3 3 0 0 1 6 0v1"></path></svg>
+<span>Mi pedido</span>
+<span class="contador" id="contador">0</span>
+</a>
+</div>
+</header>
+
+<nav class="lineas" aria-label="Líneas del catálogo"><div class="ancho" id="lineas"></div></nav>
+
+<main id="catalogo">
+<div class="ancho">
+
+<nav class="ruta" aria-label="Ruta de navegación">
+<a href="#inicio">Inicio</a><span aria-hidden="true">/</span><b id="ruta-actual">Catálogo</b>
+</nav>
+
+<div class="titulo">
+<div>
+<h1 class="display">Catálogo de sillas</h1>
+<p id="conteo"></p>
+</div>
+<label class="orden">
+<span>Ordenar por</span>
+<select id="orden">
+<option value="reciente">Más recientes</option>
+<option value="precio-asc">Precio: menor a mayor</option>
+<option value="precio-desc">Precio: mayor a menor</option>
+<option value="az">Nombre: A a Z</option>
+<option value="za">Nombre: Z a A</option>
+</select>
+</label>
+</div>
+
+<div class="cuerpo">
+
+<aside class="lateral" aria-label="Filtros y pedido">
+<div class="caja filtros">
+<div>
+<h2>Color</h2>
+<div class="colores" id="colores"></div>
+</div>
+<div class="sep"></div>
+<div>
+<h2 style="margin-bottom: 6px">Material</h2>
+<div id="materiales"></div>
+</div>
+<div class="sep"></div>
+<div>
+<h2>Precio (RD$)</h2>
+<div class="precios">
+<label><span class="sr">Precio mínimo</span><input id="pmin" type="number" min="0" step="500" placeholder="Mín."></label>
+<label><span class="sr">Precio máximo</span><input id="pmax" type="number" min="0" step="500" placeholder="Máx."></label>
+</div>
+<button type="button" class="btn-linea" id="limpiar">Limpiar filtros</button>
+</div>
+</div>
+
+<div id="pedido" class="caja">
+<h2 class="display">Tu pedido</h2>
+<p class="sub" id="pedido-sub"></p>
+<ul id="pedido-lista"></ul>
+<div class="total" id="pedido-total"></div>
+<button type="button" class="btn-wa" id="enviar">
+<svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4 3.500V17H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"></path></svg>
+<span>Enviar por WhatsApp</span>
+</button>
+<p class="nota">Se abre WhatsApp (809-472-1901) con tu pedido ya escrito, listo para enviar.</p>
+</div>
+</aside>
+
+<section class="productos" aria-label="Productos">
+<div class="rejilla" id="rejilla"></div>
+<nav class="paginas" aria-label="Páginas" id="paginas"></nav>
+
+<div class="ventajas">
+<div><b>Envíos a todo el país</b><span>Servicio a domicilio disponible.</span></div>
+<div><b>Showroom en San Isidro</b><span>Plaza Zoé Marie, 2do nivel, frente a Jumbo. Lun a vie 9:00 a.m. – 6:30 p.m., sáb 9:00 a.m. – 4:30 p.m.</span></div>
+<div><b>Calidad garantizada</b><span>Compra con garantía.</span></div>
+<div><b>Cotizaciones empresariales</b><span>Oficinas, call centers y salones de reunión.</span></div>
+</div>
+</section>
+
+</div>
+</div>
+</main>
+
+<footer>
+<div class="ancho">
+<div class="cols">
+<div>
+<img src="LOGO_SRC" alt="E.M. Company · Calidad al mejor precio" width="132" height="132" style="display: block; margin: -8px 0 4px -14px; border-radius: 10px">
+<p style="margin-top: 6px">Sillas ergonómicas y al mejor precio. Envíos rápidos a toda RD.</p>
+</div>
+<div>
+<h2>Contacto</h2>
+<p><a href="https://wa.me/18094721901" target="_blank" rel="noopener">WhatsApp: +1 809 472 1901</a></p>
+<p><a href="https://www.instagram.com/em.companyrd/" target="_blank" rel="noopener">Instagram: @em.companyrd</a></p>
+</div>
+<div>
+<h2>Showroom</h2>
+<p>Plaza Zoé Marie, 2do nivel, calle Eugenio Rivera, frente a Jumbo San Isidro (local frente al banco BHD), Santo Domingo Este. Letrero «Sillas de oficina».</p>
+<p><a href="https://maps.app.goo.gl/9wnHvia7E4XZRx7z6" target="_blank" rel="noopener">Ver en Google Maps</a></p>
+</div>
+<div>
+<h2>Horario</h2>
+<p>Lunes a viernes: 9:00 a.m. – 6:30 p.m.<br>Sábado: 9:00 a.m. – 4:30 p.m.</p>
+</div>
+<div>
+<h2>Información importante</h2>
+<p>El único medio de comunicación con la tienda es el WhatsApp 809-472-1901.</p>
+</div>
+</div>
+<p class="fin">© 2026 E.M. Company · Calidad al mejor precio</p>
+</div>
+</footer>
+
+</div>
+
+<dialog id="detalle" aria-labelledby="det-nombre"></dialog>
+
+<script>
+const WA = '18094721901';
+const LINEAS = ['Operativas', 'Ergonómicas', 'Ejecutivas', 'Visita', 'Combos'];
+const COLORES = { negro: ['Negro', '#1C1C1C'], gris: ['Gris', '#A7A6A8'], blanco: ['Blanco', '#FFFFFF'], azul: ['Azul', '#1667E0'], caramelo: ['Caramelo', '#C97A32'] };
+const MATERIALES = ['Malla', 'Tacto piel', 'Tela'];
+
+// Datos tomados de las publicaciones de @em.companyrd. "n" = orden de publicación (mayor = más reciente).
+const PRODUCTOS = [
+  { id: 'k01', n: 21, linea: 'Ejecutivas', nombre: 'Silla ejecutiva K01 Extreme Confort', precio: 21500, colores: ['gris'], material: 'Malla', sello: 'Nuevo', img: 'img/k01.jpg',
+    resumen: 'Ajuste total: se adapta a ti.',
+    puntos: ['Asiento ajustable', 'Espaldar elevable', 'Soporte lumbar 2D', 'Apoyabrazos 5D', 'Apoyapiés retráctil', 'Apoyacabeza 2D', 'Reclinable 135 grados', 'Soporta más de 350 libras'] },
+  { id: 'k02', n: 15, linea: 'Ejecutivas', nombre: 'Silla giratoria K02 Ergofit', precio: 20500, antes: 22500, colores: ['negro', 'gris'], material: 'Malla', sello: 'Oferta', img: 'img/k02.jpg',
+    resumen: 'Ergonomía, ajuste y soporte en un solo modelo.',
+    puntos: ['Apoyabrazos 4D', 'Espaldar regulable y asiento movible', 'Cabecera ajustable en altura e inclinación', 'Soporte lumbar movible', 'Reposapiés retráctil', 'Disponible en gris y negro'] },
+  { id: 'premium', n: 12, linea: 'Ejecutivas', nombre: 'Silla ejecutiva Premium de respaldo alto', precio: 13500, colores: ['blanco', 'negro'], material: 'Tacto piel', img: 'img/premium.jpg',
+    resumen: 'Para oficina ejecutiva o sala de conferencia.',
+    puntos: ['Diseño ergonómico con soporte lumbar integrado', 'Respaldo alto: apoyo completo a espalda y cuello', 'Asiento acolchado', 'Brazos resistentes con ajuste', 'Elevación hidráulica y reclinación ajustable', 'Base metálica con ruedas giratorias'] },
+  { id: 'piel-caramelo', n: 20, linea: 'Ejecutivas', nombre: 'Sillón ejecutivo extra suave · Caramelo', precio: 12500, colores: ['caramelo'], material: 'Tacto piel', img: 'img/piel-caramelo.jpg',
+    resumen: 'Elegancia y confort al máximo nivel.',
+    puntos: ['Tacto piel de extra suavidad', 'Sensación envolvente', 'Full acolchado', 'Apoyacabeza integrado', 'Soporte lumbar', 'Soporta más de 400 libras'] },
+  { id: 'piel-negro', n: 11, linea: 'Ejecutivas', nombre: 'Sillón ejecutivo extra suave · Negro', precio: 12500, colores: ['negro'], material: 'Tacto piel', img: 'img/piel-negro.jpg',
+    resumen: 'Donde el estilo y el confort se encuentran.',
+    puntos: ['Tacto piel extra suave', 'Sensación envolvente', 'Full acolchado', 'Apoyacabeza integrado', 'Soporte lumbar', 'Soporta más de 400 libras'] },
+  { id: 'ejecutiva-malla', n: 14, linea: 'Ergonómicas', nombre: 'Silla ejecutiva en malla', precio: 8000, colores: ['negro'], material: 'Malla', img: 'img/ejecutiva-malla.jpg',
+    resumen: 'Para largas jornadas sin sacrificar comodidad ni frescura.',
+    puntos: ['Malla transpirable', 'Reclinable', 'Apoyacabeza ajustable', 'Apoyabrazos ajustables', 'Asiento y espaldar amplios', 'Soporta más de 400 libras'] },
+  { id: 'f04', n: 19, linea: 'Ergonómicas', nombre: 'Silla ergonómica F04', precio: 7900, colores: ['negro'], material: 'Malla', img: 'img/f04.jpg', blanco: true,
+    resumen: 'Malla con cabecera, soporte lumbar y base cromada.',
+    puntos: ['Respaldo en malla con cabecera', 'Soporte lumbar', 'Apoyabrazos ajustables', 'Base cromada de 5 ruedas'] },
+  { id: 'e05', n: 18, linea: 'Ergonómicas', nombre: 'Silla ergonómica E05 Adapt', precio: 6900, colores: ['gris', 'negro'], material: 'Malla', img: 'img/e05.jpg', blanco: true,
+    resumen: 'Diseñada para largas jornadas de trabajo.',
+    puntos: ['Malla transpirable de alta calidad', 'Reclinable', 'Soporte lumbar', 'Apoyabrazos movibles', 'Cabecera ajustable', 'Soporta más de 350 libras', 'Disponible en gris y negro'] },
+  { id: 'e04', n: 13, linea: 'Ergonómicas', nombre: 'Silla ergonómica E04', precio: 6900, colores: ['negro'], material: 'Malla', img: 'img/e04.jpg',
+    resumen: 'Máxima frescura y confort.',
+    puntos: ['Reclinable', 'Soporte lumbar 2D', 'Apoyabrazos movibles', 'Apoyacabeza ajustable', 'Asiento especial para largas jornadas', 'Soporta más de 350 libras'] },
+  { id: 'e01', n: 17, linea: 'Ergonómicas', nombre: 'Silla ergonómica E01', precio: 6900, colores: ['gris'], material: 'Malla', img: 'img/e01.jpg', blanco: true,
+    resumen: 'Malla gris con cabecera y brazos abatibles.',
+    puntos: ['Respaldo en malla', 'Cabecera', 'Apoyabrazos abatibles', 'Base de 5 ruedas'] },
+  { id: 'e02', n: 16, linea: 'Ergonómicas', nombre: 'Silla ergonómica E02', precio: 5500, colores: ['azul', 'blanco'], material: 'Malla', img: 'img/e02.jpg', blanco: true,
+    resumen: 'Azul con espaldar beige.',
+    puntos: ['Brazos movibles', 'Hidráulica', 'Soporte lumbar ergonómico', 'Cabezal ajustable', 'Acolchado suave y de alto tránsito', 'Reclinable', 'Soporta 300 libras'] },
+  { id: 'c02xl', n: 10, linea: 'Operativas', nombre: 'Silla C02 XL · Counter alto', precio: 6000, colores: ['negro'], material: 'Malla', img: 'img/c02xl.jpg', blanco: true,
+    resumen: 'Altura counter con aro reposapiés.',
+    puntos: ['Respaldo en malla', 'Altura para counter', 'Aro reposapiés', 'Base cromada con ruedas'] },
+  { id: 'c01', n: 9, linea: 'Operativas', nombre: 'Silla operativa C01', precio: 4400, colores: ['negro'], material: 'Malla', img: 'img/c01.jpg', blanco: true,
+    resumen: 'Malla con cabecera.',
+    puntos: ['Respaldo en malla', 'Cabecera', 'Apoyabrazos', 'Base de 5 ruedas'] },
+  { id: 'c02', n: 8, linea: 'Operativas', nombre: 'Silla operativa C02', precio: 3900, colores: ['negro'], material: 'Malla', img: 'img/c02.jpg', blanco: true,
+    resumen: 'Para call center, salón de reuniones y espacios pequeños.',
+    puntos: ['Respaldo en malla', 'Apoyabrazos', 'Base de 5 ruedas'] },
+  { id: 'b01', n: 7, linea: 'Operativas', nombre: 'Silla operativa B01', precio: 3500, colores: ['negro'], material: 'Malla', img: 'img/b01.jpg', blanco: true,
+    resumen: 'La más económica, con cabecera.',
+    puntos: ['Respaldo ventilado', 'Cabecera', 'Apoyabrazos', 'Base de 5 ruedas'] },
+  { id: 'h03', n: 6, linea: 'Visita', nombre: 'Silla estacionaria H03', precio: 4200, colores: ['negro'], material: 'Tela', img: 'img/h03.jpg',
+    resumen: 'Para área de visitas, sala de espera o reuniones.',
+    puntos: ['Acolchado firme y espeso', 'Estructura metálica', 'Soporta más de 300 libras', 'Ideal para visitas, salas de espera, iglesias, reuniones, taller y almacén'] },
+  { id: 'combo-jh', n: 5, linea: 'Combos', nombre: 'Combo JH · Ejecutiva + 2 de visita', precio: 20000, colores: ['negro'], material: 'Tacto piel', img: 'img/combo-jh.jpg', cubre: true,
+    resumen: '1 silla ejecutiva de respaldo alto + 2 sillas de visita.',
+    puntos: ['Ejecutiva tapizada tipo cuero con acolchado suave', 'Cabecera integrada, asiento amplio de doble acolchado', 'Apoyabrazos acolchados y reclinación', 'Base cromada de 5 ruedas', '2 sillas de visita tapizadas en negro, estructura metálica'] },
+  { id: 'combo-lh', n: 4, linea: 'Combos', nombre: 'Combo LH · Ejecutiva + 2 de visita', precio: 19000, colores: ['negro'], material: 'Tacto piel', img: 'img/combo-lh.jpg', cubre: true,
+    resumen: '1 silla ejecutiva de respaldo alto + 2 sillas de visita.',
+    puntos: ['Ejecutiva tapizada tipo cuero con soporte lumbar', 'Cabecera integrada, asiento amplio y acolchado', 'Apoyabrazos 2D regulables y reclinación', 'Base cromada de 5 ruedas', '2 sillas de visita tapizadas en negro, estructura metálica'] },
+  { id: 'combo-ec', n: 3, linea: 'Combos', nombre: 'Combo E.C · Ergonómica + 2 de visita', precio: 14700, colores: ['negro'], material: 'Malla', img: 'img/combo-ec.jpg', cubre: true,
+    resumen: '1 silla ejecutiva ergonómica + 2 sillas de visita en malla.',
+    puntos: ['Respaldo de malla transpirable', 'Cabecera ajustable y soporte lumbar 3D', 'Apoyabrazos levantables', 'Base de 5 ruedas', '2 sillas de visita en malla con apoyabrazos integrados'] },
+  { id: 'combo-eh', n: 2, linea: 'Combos', nombre: 'Combo E.H. · Ergonómica + 2 de visita', precio: 14500, colores: ['negro'], material: 'Malla', img: 'img/combo-eh.jpg', cubre: true,
+    resumen: '1 silla ergonómica en malla + 2 sillas de visita.',
+    puntos: ['Respaldo de malla transpirable', 'Cabecera independiente', 'Asiento acolchado', 'Apoyabrazos levantables y base de 5 ruedas', '2 sillas de visita tapizadas en negro, sin brazos'] },
+  { id: 'combo-cc', n: 1, linea: 'Combos', nombre: 'Combo CC · Ergonómica + 2 de visita', precio: 12500, colores: ['negro'], material: 'Malla', img: 'img/combo-cc.jpg', cubre: true,
+    resumen: '1 silla ergonómica + 2 sillas de visita en malla.',
+    puntos: ['Respaldo de malla transpirable', 'Cabecera ajustable y soporte lumbar', 'Asiento acolchado y apoyabrazos', 'Base de 5 ruedas', '2 sillas de visita en malla con apoyabrazos integrados'] }
+];
+
+const POR_PAGINA = 12;
+const estado = { linea: 'Todo', q: '', orden: 'reciente', colores: new Set(), materiales: new Set(), pmin: null, pmax: null, pagina: 1 };
+let pedido = {};
+try { pedido = JSON.parse(localStorage.getItem('pedido-em') || '{}') || {}; } catch (e) { pedido = {}; }
+Object.keys(pedido).forEach(id => { if (!PRODUCTOS.some(p => p.id === id)) delete pedido[id]; });
+
+const $ = id => document.getElementById(id);
+const rd = n => 'RD$ ' + n.toLocaleString('en-US');
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ICO_MAS = '<svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>';
+const ICO_OK = '<svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"></path></svg>';
+const ICO_X = '<svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"></path></svg>';
+
+function guardar() { try { localStorage.setItem('pedido-em', JSON.stringify(pedido)); } catch (e) {} }
+
+function filtrados() {
+  const q = norm(estado.q.trim());
+  let l = PRODUCTOS.filter(p =>
+    (estado.linea === 'Todo' || p.linea === estado.linea) &&
+    (!q || norm(p.nombre + ' ' + p.linea + ' ' + p.material + ' ' + p.resumen + ' ' + p.puntos.join(' ')).includes(q)) &&
+    (!estado.colores.size || p.colores.some(c => estado.colores.has(c))) &&
+    (!estado.materiales.size || estado.materiales.has(p.material)) &&
+    (estado.pmin == null || p.precio >= estado.pmin) &&
+    (estado.pmax == null || p.precio <= estado.pmax));
+  const o = estado.orden;
+  l.sort((a, b) => o === 'precio-asc' ? a.precio - b.precio : o === 'precio-desc' ? b.precio - a.precio : o === 'az' ? a.nombre.localeCompare(b.nombre, 'es') : o === 'za' ? b.nombre.localeCompare(a.nombre, 'es') : b.n - a.n);
+  return l;
+}
+
+function fotoHTML(p) {
+  return '<img src="' + p.img + '" alt="' + esc(p.nombre) + '" loading="lazy">';
+}
+
+function pintarLineas() {
+  $('lineas').innerHTML = ['Todo'].concat(LINEAS).map(l =>
+    '<button type="button" class="linea" data-linea="' + l + '" aria-current="' + (estado.linea === l) + '">' + (l === 'Todo' ? 'Todo el catálogo' : l) + '</button>').join('');
+  $('ruta-actual').textContent = estado.linea === 'Todo' ? 'Catálogo' : 'Catálogo / ' + estado.linea;
+}
+
+function pintarFiltros() {
+  $('colores').innerHTML = Object.entries(COLORES).map(([k, [n, hex]]) =>
+    '<button type="button" class="color" data-color="' + k + '" aria-label="' + n + '" title="' + n + '" aria-pressed="' + estado.colores.has(k) + '"><span style="background:' + hex + (k === 'blanco' ? ';border:1px solid #8A8983' : '') + '"></span></button>').join('');
+  $('materiales').innerHTML = MATERIALES.map(m =>
+    '<label class="check"><input type="checkbox" value="' + m + '"' + (estado.materiales.has(m) ? ' checked' : '') + '><span>' + m + '</span></label>').join('');
+}
+
+function pintarRejilla() {
+  const l = filtrados();
+  const paginas = Math.max(1, Math.ceil(l.length / POR_PAGINA));
+  if (estado.pagina > paginas) estado.pagina = paginas;
+  const vis = l.slice((estado.pagina - 1) * POR_PAGINA, estado.pagina * POR_PAGINA);
+  $('conteo').textContent = l.length + (l.length === 1 ? ' producto' : ' productos') + (estado.linea === 'Todo' ? '' : ' en ' + estado.linea);
+  $('rejilla').innerHTML = vis.length ? vis.map(p => {
+    const en = !!pedido[p.id];
+    return '<article class="tarjeta">' +
+      '<button type="button" class="foto' + (p.blanco ? ' blanco' : '') + (p.cubre ? ' cubre' : '') + '" data-ver="' + p.id + '" aria-label="Ver detalles de ' + esc(p.nombre) + '">' +
+      (p.sello ? '<span class="sello">' + p.sello + '</span>' : '') + fotoHTML(p) + '</button>' +
+      '<div class="info"><span class="cat">' + p.linea + '</span>' +
+      '<h2>' + esc(p.nombre) + '</h2>' +
+      '<p class="precio display">' + rd(p.precio) + (p.antes ? '<s>' + rd(p.antes) + '</s>' : '') + '</p>' +
+      '<button type="button" class="btn-add' + (en ? ' en' : '') + '" data-add="' + p.id + '">' + (en ? ICO_OK + '<span>En tu pedido</span>' : ICO_MAS + '<span>Agregar al pedido</span>') + '</button>' +
+      '</div></article>';
+  }).join('') : '<p class="vacio">No hay productos con esos filtros. Prueba con otra búsqueda o limpia los filtros.</p>';
+
+  const nav = $('paginas');
+  if (paginas <= 1) { nav.innerHTML = ''; return; }
+  let h = '<button type="button" data-pag="' + (estado.pagina - 1) + '" aria-label="Página anterior"' + (estado.pagina === 1 ? ' disabled' : '') + '><svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>';
+  for (let i = 1; i <= paginas; i++) h += '<button type="button" data-pag="' + i + '"' + (i === estado.pagina ? ' aria-current="page"' : '') + '>' + i + '</button>';
+  h += '<button type="button" data-pag="' + (estado.pagina + 1) + '" aria-label="Página siguiente"' + (estado.pagina === paginas ? ' disabled' : '') + '><svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>';
+  nav.innerHTML = h;
+}
+
+function pintarPedido() {
+  const items = Object.entries(pedido).map(([id, c]) => [PRODUCTOS.find(p => p.id === id), c]);
+  const unidades = items.reduce((s, [, c]) => s + c, 0);
+  const total = items.reduce((s, [p, c]) => s + p.precio * c, 0);
+  $('contador').textContent = unidades;
+  $('pedido-sub').textContent = items.length ? items.length + (items.length === 1 ? ' producto' : ' productos') + ' · ' + unidades + (unidades === 1 ? ' unidad' : ' unidades') : 'Aún no has agregado productos.';
+  $('pedido-lista').innerHTML = items.map(([p, c]) =>
+    '<li><span class="cant"><button type="button" data-menos="' + p.id + '" aria-label="Quitar una unidad de ' + esc(p.nombre) + '">−</button><span>' + c + '</span><button type="button" data-mas="' + p.id + '" aria-label="Agregar una unidad de ' + esc(p.nombre) + '">+</button></span>' +
+    '<span class="txt">' + esc(p.nombre) + '<small>' + rd(p.precio * c) + '</small></span>' +
+    '<button type="button" class="quitar" data-quitar="' + p.id + '" aria-label="Quitar ' + esc(p.nombre) + '">' + ICO_X + '</button></li>').join('');
+  $('pedido-lista').style.display = items.length ? '' : 'none';
+  $('pedido-total').innerHTML = items.length ? '<span>Total estimado</span><b>' + rd(total) + '</b>' : '';
+  $('enviar').disabled = !items.length;
+}
+
+function pintar() { pintarLineas(); pintarFiltros(); pintarRejilla(); pintarPedido(); }
+
+function verDetalle(id) {
+  const p = PRODUCTOS.find(x => x.id === id), d = $('detalle'), en = !!pedido[id];
+  d.innerHTML = '<div class="det"><button type="button" class="cerrar" data-cerrar aria-label="Cerrar">' + ICO_X + '</button>' +
+    '<div class="img foto' + (p.blanco ? ' blanco' : '') + '" style="aspect-ratio:auto;min-height:260px">' + fotoHTML(p) + '</div>' +
+    '<div class="datos"><span class="cat">' + p.linea + ' · ' + p.material + '</span>' +
+    '<h2 class="display" id="det-nombre">' + esc(p.nombre) + '</h2>' +
+    '<p style="margin:8px 0 0;font-size:14px;line-height:21px;color:#5F5F63">' + esc(p.resumen) + '</p>' +
+    '<ul>' + p.puntos.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
+    '<p style="margin:12px 0 0;font-size:13px;color:#5F5F63">Color: ' + p.colores.map(c => COLORES[c][0]).join(', ') + '</p>' +
+    '<p class="precio display">' + rd(p.precio) + (p.antes ? '<s>' + rd(p.antes) + '</s>' : '') + '</p>' +
+    '<button type="button" class="btn-add' + (en ? ' en' : '') + '" data-add="' + p.id + '" data-det>' + (en ? ICO_OK + '<span>En tu pedido</span>' : ICO_MAS + '<span>Agregar al pedido</span>') + '</button>' +
+    '</div></div>';
+  if (!d.open) d.showModal();
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) { if (e.target === $('detalle')) $('detalle').close(); return; }
+  const d = t.dataset;
+  if (d.linea) { estado.linea = d.linea; estado.pagina = 1; pintarLineas(); pintarRejilla(); }
+  else if (d.color) { estado.colores.has(d.color) ? estado.colores.delete(d.color) : estado.colores.add(d.color); estado.pagina = 1; pintarFiltros(); pintarRejilla(); }
+  else if (d.add) { pedido[d.add] ? delete pedido[d.add] : pedido[d.add] = 1; guardar(); pintarRejilla(); pintarPedido(); if ('det' in d) verDetalle(d.add); }
+  else if (d.mas) { pedido[d.mas]++; guardar(); pintarPedido(); }
+  else if (d.menos) { if (--pedido[d.menos] < 1) delete pedido[d.menos]; guardar(); pintarRejilla(); pintarPedido(); }
+  else if (d.quitar) { delete pedido[d.quitar]; guardar(); pintarRejilla(); pintarPedido(); }
+  else if (d.pag) { estado.pagina = +d.pag; pintarRejilla(); $('catalogo').scrollIntoView({ behavior: 'smooth' }); }
+  else if (d.ver) verDetalle(d.ver);
+  else if ('cerrar' in d) $('detalle').close();
+});
+
+$('q').addEventListener('input', e => { estado.q = e.target.value; estado.pagina = 1; pintarRejilla(); });
+$('btn-buscar').addEventListener('click', () => $('catalogo').scrollIntoView({ behavior: 'smooth' }));
+$('orden').addEventListener('change', e => { estado.orden = e.target.value; estado.pagina = 1; pintarRejilla(); });
+$('materiales').addEventListener('change', e => { e.target.checked ? estado.materiales.add(e.target.value) : estado.materiales.delete(e.target.value); estado.pagina = 1; pintarRejilla(); });
+['pmin', 'pmax'].forEach(k => $(k).addEventListener('input', e => { estado[k] = e.target.value === '' ? null : +e.target.value; estado.pagina = 1; pintarRejilla(); }));
+$('limpiar').addEventListener('click', () => { estado.colores.clear(); estado.materiales.clear(); estado.pmin = estado.pmax = null; estado.q = ''; estado.pagina = 1; $('pmin').value = $('pmax').value = $('q').value = ''; pintarFiltros(); pintarRejilla(); });
+$('enviar').addEventListener('click', () => {
+  const items = Object.entries(pedido).map(([id, c]) => [PRODUCTOS.find(p => p.id === id), c]);
+  if (!items.length) return;
+  const total = items.reduce((s, [p, c]) => s + p.precio * c, 0);
+  const msg = 'Hola E.M. Company, quiero hacer este pedido:\n\n' + items.map(([p, c]) => '• ' + c + ' × ' + p.nombre + ' — ' + rd(p.precio * c)).join('\n') + '\n\nTotal estimado: ' + rd(total) + '\n\n¿Me confirman disponibilidad y envío?';
+  window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+});
+
+pintar();
+</script>
+</body>
+</html>
