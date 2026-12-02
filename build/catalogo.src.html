@@ -146,7 +146,39 @@ dialog::backdrop { background: rgba(17,17,17,0.6); }
 .det h2 { margin: 6px 0 0; font-size: 26px; line-height: 30px; letter-spacing: -0.01em; }
 .det ul { margin: 14px 0 0; padding: 0 0 0 18px; font-size: 14px; line-height: 23px; }
 .det .precio { font-size: 26px; line-height: 30px; margin: 16px 0; }
-.det .cerrar { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; padding: 0; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border: 1px solid #E3E2DE; border-radius: 999px; color: #161616; }
+#promo { width: min(860px, calc(100vw - 32px)); overflow: hidden; }
+.promo-cab { position: relative; display: flex; align-items: center; gap: 12px; padding: 14px 64px 14px 20px; background: #111111; color: #FFFFFF; }
+.promo-cab .etq { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #FFFFFF; color: #111111; font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.promo-cab .num { font-size: 13px; line-height: 18px; color: #D6D5D1; }
+.promo-cab .cerrar { top: 8px; }
+.promo-visor { position: relative; overflow: hidden; }
+.promo-pista { display: flex; transition: transform 0.45s ease; }
+.promo-slide { flex: 0 0 100%; min-width: 0; display: flex; flex-wrap: wrap; }
+.promo-slide .foto { flex: 1 1 320px; aspect-ratio: auto; min-height: 300px; }
+.promo-slide .datos { flex: 1 1 300px; min-width: 0; padding: 24px 56px 24px 24px; display: flex; flex-direction: column; }
+.promo-slide h2 { margin: 0; font-size: 30px; line-height: 34px; letter-spacing: -0.01em; }
+.promo-slide .resumen { margin: 6px 0 0; font-size: 14px; line-height: 21px; color: #5F5F63; }
+.promo-slide ul { margin: 12px 0 0; padding: 0 0 0 18px; font-size: 13.5px; line-height: 21px; }
+.promo-slide .precio { margin: 14px 0; font-size: 28px; line-height: 32px; }
+.promo-flecha { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border: 1px solid #8A8983; border-radius: 999px; color: #161616; box-shadow: 0 2px 8px rgba(17,17,17,0.18); }
+.promo-flecha.ant { left: 10px; }
+.promo-flecha.sig { right: 10px; }
+.promo-pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; border-top: 1px solid #E3E2DE; }
+.promo-pie .btn-linea { margin: 0; width: auto; padding: 0 16px; }
+.promo-puntos { display: flex; align-items: center; }
+.promo-puntos button { width: 28px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; }
+.promo-puntos button span { width: 10px; height: 10px; border-radius: 999px; background: #C9C8C3; transition: width 0.25s ease, background 0.25s ease; }
+.promo-puntos button[aria-current="true"] span { width: 22px; background: #111111; }
+@media (prefers-reduced-motion: reduce) { .promo-pista { transition: none; } }
+@media (max-width: 700px) {
+  .promo-slide .foto { min-height: 0; aspect-ratio: 4 / 3; flex-basis: 100%; }
+  .promo-slide .datos { padding: 16px 20px; }
+  .promo-slide h2 { font-size: 24px; line-height: 28px; }
+  .promo-slide ul { display: none; }
+  .promo-flecha { top: 26%; }
+}
+.btn-combos { display: inline-flex; align-items: center; min-height: 44px; padding: 0; background: transparent; border: 0; font-size: 13px; font-weight: 700; color: #161616; text-decoration: underline; }
+dialog .cerrar { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; padding: 0; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border: 1px solid #E3E2DE; border-radius: 999px; color: #161616; }
 
 @media (max-width: 900px) {
   .buscador { order: 3; flex-basis: 100%; }
@@ -162,6 +194,7 @@ dialog::backdrop { background: rgba(17,17,17,0.6); }
 <div class="ancho">
 <span style="padding: 12px 0">Lun a vie 9:00 a.m. – 6:30 p.m. · Sáb 9:00 a.m. – 4:30 p.m. · Envíos a toda RD</span>
 <div class="grupo">
+<button type="button" class="btn-combos" data-promo-abrir>Combos desde RD$ 12,500</button>
 <a href="https://www.instagram.com/em.companyrd/" target="_blank" rel="noopener">Instagram: @em.companyrd</a>
 <a href="https://wa.me/18094721901" target="_blank" rel="noopener">
 <svg class="ico" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4 3.5V17H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"></path></svg>
@@ -305,6 +338,7 @@ dialog::backdrop { background: rgba(17,17,17,0.6); }
 
 </div>
 
+<dialog id="promo" aria-labelledby="promo-titulo"></dialog>
 <dialog id="detalle" aria-labelledby="det-nombre"></dialog>
 
 <script>
@@ -485,18 +519,80 @@ function verDetalle(id) {
   if (!d.open) d.showModal();
 }
 
+const COMBOS = PRODUCTOS.filter(p => p.linea === 'Combos').sort((a, b) => a.precio - b.precio);
+let promoI = 0, promoAuto = null;
+
+function botonPromo(p) {
+  const en = !!pedido[p.id];
+  return '<button type="button" class="btn-add' + (en ? ' en' : '') + '" data-add="' + p.id + '">' + (en ? ICO_OK + '<span>En tu pedido</span>' : ICO_MAS + '<span>Agregar al pedido</span>') + '</button>';
+}
+
+function pintarPromo() {
+  $('promo').innerHTML =
+    '<div class="promo-cab"><span class="etq">Combos de oficina</span><span class="num" id="promo-num"></span>' +
+    '<button type="button" class="cerrar" data-cerrar aria-label="Cerrar">' + ICO_X + '</button></div>' +
+    '<div class="promo-visor"><div class="promo-pista" id="promo-pista">' + COMBOS.map((p, i) =>
+      '<article class="promo-slide" aria-label="' + (i + 1) + ' de ' + COMBOS.length + '">' +
+      '<div class="foto cubre">' + fotoHTML(p) + '</div>' +
+      '<div class="datos"><h2 class="display">' + esc(p.nombre.split(' · ')[0]) + '</h2>' +
+      '<p class="resumen">' + esc(p.resumen) + '</p>' +
+      '<ul>' + p.puntos.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
+      '<p class="precio display">' + rd(p.precio) + '</p>' +
+      '<div data-boton="' + p.id + '" style="margin-top:auto;display:flex;flex-direction:column">' + botonPromo(p) + '</div>' +
+      '</div></article>').join('') + '</div>' +
+    '<button type="button" class="promo-flecha ant" data-promo-ir="-1" aria-label="Combo anterior"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>' +
+    '<button type="button" class="promo-flecha sig" data-promo-ir="1" aria-label="Combo siguiente"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button></div>' +
+    '<div class="promo-pie"><div class="promo-puntos">' + COMBOS.map((p, i) =>
+      '<button type="button" data-promo-punto="' + i + '" aria-label="Ver ' + esc(p.nombre.split(' · ')[0]) + '"><span></span></button>').join('') + '</div>' +
+    '<button type="button" class="btn-linea" data-linea="Combos">Ver todos los combos</button></div>';
+  irPromo(promoI);
+}
+
+function irPromo(i) {
+  promoI = (i + COMBOS.length) % COMBOS.length;
+  const pista = $('promo-pista'); if (!pista) return;
+  pista.style.transform = 'translateX(' + (-100 * promoI) + '%)';
+  [...pista.children].forEach((el, k) => { el.inert = k !== promoI; });
+  $('promo-num').textContent = (promoI + 1) + ' de ' + COMBOS.length;
+  $('promo').querySelectorAll('[data-promo-punto]').forEach((b, k) => b.setAttribute('aria-current', k === promoI));
+}
+
+function pararAuto() { clearInterval(promoAuto); promoAuto = null; }
+function abrirPromo(auto) {
+  promoI = 0; pintarPromo();
+  if (!$('promo').open) $('promo').showModal();
+  pararAuto();
+  if (auto && !matchMedia('(prefers-reduced-motion: reduce)').matches) promoAuto = setInterval(() => irPromo(promoI + 1), 4500);
+}
+$('promo').addEventListener('close', pararAuto);
+$('promo').addEventListener('pointerdown', pararAuto);
+$('promo').addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') { pararAuto(); irPromo(promoI + 1); }
+  else if (e.key === 'ArrowLeft') { pararAuto(); irPromo(promoI - 1); }
+});
+let promoX = null;
+$('promo').addEventListener('touchstart', e => { promoX = e.touches[0].clientX; }, { passive: true });
+$('promo').addEventListener('touchend', e => {
+  if (promoX == null) return;
+  const dx = e.changedTouches[0].clientX - promoX; promoX = null;
+  if (Math.abs(dx) > 40) irPromo(promoI + (dx < 0 ? 1 : -1));
+}, { passive: true });
+
 document.addEventListener('click', e => {
-  const t = e.target.closest('button'); if (!t) { if (e.target === $('detalle')) $('detalle').close(); return; }
+  const t = e.target.closest('button'); if (!t) { if (e.target.tagName === 'DIALOG') e.target.close(); return; }
   const d = t.dataset;
-  if (d.linea) { estado.linea = d.linea; estado.pagina = 1; pintarLineas(); pintarRejilla(); }
+  if (d.linea) { estado.linea = d.linea; estado.pagina = 1; pintarLineas(); pintarRejilla(); if ($('promo').open) { $('promo').close(); $('catalogo').scrollIntoView({ behavior: 'smooth' }); } }
+  else if ('promoAbrir' in d) abrirPromo(false);
+  else if (d.promoIr) irPromo(promoI + +d.promoIr);
+  else if (d.promoPunto) irPromo(+d.promoPunto);
   else if (d.color) { estado.colores.has(d.color) ? estado.colores.delete(d.color) : estado.colores.add(d.color); estado.pagina = 1; pintarFiltros(); pintarRejilla(); }
-  else if (d.add) { pedido[d.add] ? delete pedido[d.add] : pedido[d.add] = 1; guardar(); pintarRejilla(); pintarPedido(); if ('det' in d) verDetalle(d.add); }
+  else if (d.add) { pedido[d.add] ? delete pedido[d.add] : pedido[d.add] = 1; guardar(); pintarRejilla(); pintarPedido(); if ('det' in d) verDetalle(d.add); $('promo').querySelectorAll('[data-boton]').forEach(c => { c.innerHTML = botonPromo(PRODUCTOS.find(p => p.id === c.dataset.boton)); }); }
   else if (d.mas) { pedido[d.mas]++; guardar(); pintarPedido(); }
   else if (d.menos) { if (--pedido[d.menos] < 1) delete pedido[d.menos]; guardar(); pintarRejilla(); pintarPedido(); }
   else if (d.quitar) { delete pedido[d.quitar]; guardar(); pintarRejilla(); pintarPedido(); }
   else if (d.pag) { estado.pagina = +d.pag; pintarRejilla(); $('catalogo').scrollIntoView({ behavior: 'smooth' }); }
   else if (d.ver) verDetalle(d.ver);
-  else if ('cerrar' in d) $('detalle').close();
+  else if ('cerrar' in d) t.closest('dialog').close();
 });
 
 $('q').addEventListener('input', e => { estado.q = e.target.value; estado.pagina = 1; pintarRejilla(); });
@@ -514,6 +610,14 @@ $('enviar').addEventListener('click', () => {
 });
 
 pintar();
+// Pop-up de combos: aparece una vez por visita, poco después de cargar.
+let promoVisto = false;
+try { promoVisto = sessionStorage.getItem('promo-combos') === '1'; } catch (e) {}
+if (!promoVisto) setTimeout(() => {
+  if ($('detalle').open) return;
+  abrirPromo(true);
+  try { sessionStorage.setItem('promo-combos', '1'); } catch (e) {}
+}, 1200);
 </script>
 </body>
 </html>
